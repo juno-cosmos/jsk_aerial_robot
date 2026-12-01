@@ -45,7 +45,7 @@ from aerial_robot_base.state_machine import *
 #       and each link extends along -x axis of female{i}.
 class DragonDanceShape():
     def __init__(self, link_num = 4, link_length = 0.53053, radius = 1.25, wave_length = math.pi, \
-                 direction = 1, baselink_index = 1):
+                 direction = -1, baselink_index = 1):
         self.link_num = link_num
         self.link_length = link_length
         self.radius = radius # radius of the cylinder [m]
@@ -225,7 +225,7 @@ class OrochiHxDragonDanceDemo():
         radius = rospy.get_param('~dragon_dance/radius', 1.25)
         shape = DragonDanceShape(link_num = link_num, radius = radius, \
                                  wave_length = rospy.get_param('~dragon_dance/wave_length', 2 * math.pi * radius / 3), \
-                                 direction = rospy.get_param('~dragon_dance/direction', 1)) # CCW (set -1 for CW)
+                                 direction = rospy.get_param('~dragon_dance/direction', -1)) # CW: same bending direction as the initial pose
         joint_yaw, joint_roll, _, _ = shape.calc(0, 0)
         arc_angles = joint_yaw + joint_roll
 
