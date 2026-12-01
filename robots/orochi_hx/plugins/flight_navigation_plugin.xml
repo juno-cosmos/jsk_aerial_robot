@@ -1,0 +1,5 @@
+<library path="lib/liborochi_hx_navigation">
+  <class name="aerial_robot_navigation/orochi_hx_navigation" type="aerial_robot_navigation::OrochiHxNavigator" base_class_type="aerial_robot_navigation::BaseNavigator">
+    <description>Navigator for orochi_hx (level the robot before landing)</description>
+  </class>
+</library>
