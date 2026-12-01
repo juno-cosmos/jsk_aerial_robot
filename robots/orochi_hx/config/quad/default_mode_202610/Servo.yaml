@@ -16,17 +16,17 @@ servo_controller:
 
     # module 1
     controller1:
-      id: 0
+      id: 14
       name: male_roll1
       torque_scale: 0.03483 # convert to N*m
       simulation:   # end link (male1) is very light: keep d*dt/I < 2
         pid: {p: 50.0, i: 0.01, d: 0.1, i_clamp_min: -4.1, i_clamp_max: 4.1}
     controller2:
-      id: 2
+      id: 0
       name: female_roll1
       torque_scale: 0.03483 # convert to N*m
     controller3:
-      id: 3
+      id: 2
       name: joint_yaw1
       angle_sgn: 1
       angle_scale: 0.00076699
@@ -39,15 +39,15 @@ servo_controller:
 
     # module 2
     controller4:
-      id: 4
+      id: 5
       name: male_roll2
       torque_scale: 0.03483 # convert to N*m
     controller5:
-      id: 6
+      id: 4
       name: female_roll2
       torque_scale: 0.03483 # convert to N*m
     controller6:
-      id: 7
+      id: 6
       name: joint_yaw2
       angle_sgn: 1
       angle_scale: 0.00076699
@@ -60,15 +60,15 @@ servo_controller:
 
     # module 3
     controller7:
-      id: 8
+      id: 9
       name: male_roll3
       torque_scale: 0.03483 # convert to N*m
     controller8:
-      id: 10
+      id: 8
       name: female_roll3
       torque_scale: 0.03483 # convert to N*m
     controller9:
-      id: 11
+      id: 10
       name: joint_yaw3
       angle_sgn: 1
       angle_scale: 0.00076699
@@ -81,11 +81,11 @@ servo_controller:
 
     # module 4
     controller10:
-      id: 12
+      id: 13
       name: male_roll4
       torque_scale: 0.03483 # convert to N*m
     controller11:
-      id: 14
+      id: 12
       name: female_roll4
       torque_scale: 0.03483 # convert to N*m
       simulation:   # end link (female4) is very light: keep d*dt/I < 2
@@ -105,13 +105,13 @@ servo_controller:
       type: effort_controllers/JointPositionController
 
     controller1:
-      id: 1
+      id: 3
       name: gimbal_pitch1
     controller2:
-      id: 5
+      id: 7
       name: gimbal_pitch2
     controller3:
-      id: 9
+      id: 11
       name: gimbal_pitch3
     controller4:
       id: 13
