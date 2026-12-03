@@ -5,7 +5,8 @@ servo_controller:
   joints: # male_roll x4, female_roll x4, joint_yaw x3
     # default values: overwritten by the same key in each controller
     angle_sgn: 1
-    angle_scale: 0.00076699
+    angle_scale: 0.001534 # 等倍
+    # angle_scale: 0.00076699 # 1/2に減速
     zero_point_offset: 2047
     # NOTE: do not write torque_scale here. the group value has priority over the controller value in servo_bridge
 
@@ -18,13 +19,15 @@ servo_controller:
     controller1:
       id: 14
       name: male_roll1
-      torque_scale: 0.03483 # convert to N*m
+      torque_scale: 0.017415 # convert to N*m
+      angle_sgn: -1
       simulation:   # end link (male1) is very light: keep d*dt/I < 2
         pid: {p: 50.0, i: 0.01, d: 0.1, i_clamp_min: -4.1, i_clamp_max: 4.1}
     controller2:
       id: 0
       name: female_roll1
-      torque_scale: 0.03483 # convert to N*m
+      torque_scale: 0.017415 # convert to N*m
+      angle_sgn: -1
     controller3:
       id: 2
       name: joint_yaw1
@@ -39,13 +42,15 @@ servo_controller:
 
     # module 2
     controller4:
-      id: 5
+      id: 1
       name: male_roll2
-      torque_scale: 0.03483 # convert to N*m
+      torque_scale: 0.017415 # convert to N*m
+      angle_sgn: -1
     controller5:
       id: 4
       name: female_roll2
-      torque_scale: 0.03483 # convert to N*m
+      torque_scale: 0.017415 # convert to N*m
+      angle_sgn: -1
     controller6:
       id: 6
       name: joint_yaw2
@@ -60,13 +65,15 @@ servo_controller:
 
     # module 3
     controller7:
-      id: 9
+      id: 5
       name: male_roll3
-      torque_scale: 0.03483 # convert to N*m
+      torque_scale: 0.017415 # convert to N*m
+      angle_sgn: -1
     controller8:
       id: 8
       name: female_roll3
-      torque_scale: 0.03483 # convert to N*m
+      torque_scale: 0.017415 # convert to N*m
+      angle_sgn: -1
     controller9:
       id: 10
       name: joint_yaw3
@@ -81,13 +88,15 @@ servo_controller:
 
     # module 4
     controller10:
-      id: 13
+      id: 9
       name: male_roll4
-      torque_scale: 0.03483 # convert to N*m
+      torque_scale: 0.017415 # convert to N*m
+      angle_sgn: -1
     controller11:
       id: 12
       name: female_roll4
-      torque_scale: 0.03483 # convert to N*m
+      torque_scale: 0.017415 # convert to N*m
+      angle_sgn: -1
       simulation:   # end link (female4) is very light: keep d*dt/I < 2
         pid: {p: 50.0, i: 0.01, d: 0.1, i_clamp_min: -4.1, i_clamp_max: 4.1}
 
@@ -107,13 +116,17 @@ servo_controller:
     controller1:
       id: 3
       name: gimbal_pitch1
+      angle_sgn: -1
     controller2:
       id: 7
       name: gimbal_pitch2
+      angle_sgn: -1
     controller3:
       id: 11
       name: gimbal_pitch3
+      angle_sgn: -1
     controller4:
       id: 13
       name: gimbal_pitch4
+      angle_sgn: -1
 
