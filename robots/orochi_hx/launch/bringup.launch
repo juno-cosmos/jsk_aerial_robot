@@ -20,7 +20,7 @@
   <arg name="robot_ns" value="orochi_hx$(arg robot_id)" />
   <arg name="config_dir" default="$(find orochi_hx)/config/$(arg type)" />
   <arg name="mujoco" default="False" />
-  <arg name="demo" default="True" />
+  <arg name="demo" default="False" />
 
   ###########  Parameters  ###########
   <group ns="$(arg robot_ns)">
