@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!--
+  rosbag 再生用の可視化 launch
+  usage:
+    roslaunch orochi_hx only_display.launch bag:=$(rospack find orochi_hx)/logs/xxx.bag
+    (bag を指定しない場合は rviz のみ起動するので、別端末で clock オプション付きで rosbag play する)
+  /tf, /tf_static, joint_states は bag に記録されているので
+  robot_state_publisher / joint_state_publisher は起動しない。
+-->
+<launch>
+  <arg name="type" default="quad" />
+  <arg name="onboards_model" default="default_mode_202610" />
+  <arg name="robot_id" default="" />
+  <arg name="robot_ns" value="orochi_hx$(arg robot_id)" />
+  <arg name="rviz_config" default="$(find orochi_hx)/config/rviz_config" />
+
+  <arg name="bag" default="" />
+  <arg name="rate" default="1.0" />
+  <arg name="start" default="0.0" />
+  <arg name="loop" default="false" />
+  <arg name="pause" default="false" />
+
+  <!-- bag の時刻で動かす -->
+  <param name="use_sim_time" value="true" />
+
+  <group ns="$(arg robot_ns)">
+    <!-- rviz の RobotModel 表示用 -->
+    <param name="robot_description"
+           command="$(find xacro)/xacro '$(find orochi_hx)/robots/$(arg type)/$(arg onboards_model)/robot.urdf.xacro' robot_name:=$(arg robot_ns)" />
+
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rviz_config)" respawn="true" />
+  </group>
+
+  <!-- rosbag play -->
+  <arg name="loop_opt" value="$(eval '-l' if loop else '')" />
+  <arg name="pause_opt" value="$(eval '--pause' if pause else '')" />
+  <node name="rosbag_play" pkg="rosbag" type="play" output="screen" required="false"
+        args="--clock -r $(arg rate) -s $(arg start) $(arg loop_opt) $(arg pause_opt) $(arg bag)"
+        unless="$(eval arg('bag') == '')" />
+</launch>
