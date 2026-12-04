@@ -12,6 +12,7 @@ find_package(catkin REQUIRED COMPONENTS
   pluginlib
   roscpp
   std_msgs
+  std_srvs
   )
 
 find_package(Eigen3 REQUIRED)
@@ -27,7 +28,7 @@ catkin_python_setup()
 
 catkin_package(
   INCLUDE_DIRS include
-  CATKIN_DEPENDS aerial_robot_control aerial_robot_estimation aerial_robot_model aerial_robot_msgs geometry_msgs pluginlib roscpp std_msgs
+  CATKIN_DEPENDS aerial_robot_control aerial_robot_estimation aerial_robot_model aerial_robot_msgs geometry_msgs pluginlib roscpp std_msgs std_srvs
   LIBRARIES orochi_hx_controller orochi_hx_robot_model orochi_hx_navigation
   )
 

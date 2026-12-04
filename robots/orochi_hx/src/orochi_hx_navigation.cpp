@@ -17,7 +17,7 @@ bool startsWith(const std::string& str, const std::string& prefix)
 }  // namespace
 
 OrochiHxNavigator::OrochiHxNavigator()
-  : BaseNavigator(), full_vectoring_mode_(false), level_flag_(false), level_cmd_stamp_(0)
+  : BaseNavigator(), full_vectoring_mode_(false), level_flag_(false), level_cmd_stamp_(0), servo_torque_(false)
 {
 }
 
@@ -27,6 +27,10 @@ void OrochiHxNavigator::initialize(ros::NodeHandle nh, ros::NodeHandle nhp,
                                    double loop_du)
 {
   BaseNavigator::initialize(nh, nhp, robot_model, estimator, loop_du);
+
+  /* the service names are read in rosParamInit(), which is called in BaseNavigator::initialize() */
+  joints_torque_client_ = nh_.serviceClient<std_srvs::SetBool>(joints_torque_control_srv_name_);
+  gimbals_torque_client_ = nh_.serviceClient<std_srvs::SetBool>(gimbals_torque_control_srv_name_);
 
   /* full vectoring mode: joint_roll{i} and the baselink rotation are handled by OrochiHxFullVectoringController */
   full_vectoring_mode_ = (boost::dynamic_pointer_cast<OrochiHxFullVectoringRobotModel>(robot_model_) != nullptr);
@@ -45,6 +49,57 @@ void OrochiHxNavigator::update()
   BaseNavigator::update();
 
   landingProcess();
+  servoTorqueProcess();
+}
+
+void OrochiHxNavigator::servoTorqueProcess()
+{
+  const uint8_t state = getNaviState();
+
+  if (!servo_torque_)
+  {
+    /* arming: ARM_ON_STATE is short (until takeoff), so also check the inflight states */
+    if (state == ARM_ON_STATE || isInflightState())
+    {
+      if (setServoTorque(true))
+      {
+        servo_torque_ = true;
+        ROS_INFO("[OrochiHxNavigator] enable the servo torque");
+      }
+    }
+  }
+  else
+  {
+    /* land / halt: STOP_STATE -> (ack from spinal) -> ARM_OFF_STATE.
+       not in STOP_STATE, since the controller still sends gimbals_ctrl there and spinal enables the torque again */
+    if (state == ARM_OFF_STATE)
+    {
+      if (setServoTorque(false))
+      {
+        servo_torque_ = false;
+        ROS_INFO("[OrochiHxNavigator] disable the servo torque");
+      }
+    }
+  }
+}
+
+bool OrochiHxNavigator::setServoTorque(bool enable)
+{
+  std_srvs::SetBool srv;
+  srv.request.data = enable;
+
+  bool ok = true;
+  if (!joints_torque_client_.call(srv))
+  {
+    ROS_ERROR_THROTTLE(1.0, "[OrochiHxNavigator] failed to call service %s", joints_torque_control_srv_name_.c_str());
+    ok = false;
+  }
+  if (!gimbals_torque_client_.call(srv))
+  {
+    ROS_ERROR_THROTTLE(1.0, "[OrochiHxNavigator] failed to call service %s", gimbals_torque_control_srv_name_.c_str());
+    ok = false;
+  }
+  return ok;  // retry in the next loop if failed
 }
 
 void OrochiHxNavigator::landingProcess()
@@ -195,6 +250,10 @@ void OrochiHxNavigator::rosParamInit()
   getParam<double>(navi_nh, "level_joint_thresh", level_joint_thresh_, 0.085);
   getParam<double>(navi_nh, "level_baselink_thresh", level_baselink_thresh_, 0.01);
   getParam<double>(navi_nh, "level_cmd_interval", level_cmd_interval_, 2.0);
+  getParam<std::string>(navi_nh, "joints_torque_control_srv_name", joints_torque_control_srv_name_,
+                        std::string("joints/torque_enable"));
+  getParam<std::string>(navi_nh, "gimbals_torque_control_srv_name", gimbals_torque_control_srv_name_,
+                        std::string("gimbals/torque_enable"));
 }
 
 /* plugin registration */
