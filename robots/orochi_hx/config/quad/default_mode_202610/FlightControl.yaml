@@ -2,6 +2,8 @@ aerial_robot_control_name: aerial_robot_control/orochi_hx_controller
 # TODO: add the parameters for orochi_hx_controller
 
 controller:
+  use_fc_for_att_control: false
+
   xy:
     p_gain: 2.3
     i_gain: 0.02
@@ -34,12 +36,12 @@ controller:
     start_rp_integration_height: 0.01
 
   yaw:
-    p_gain: 8.0
+    p_gain: 4.0
     i_gain: 1.0
-    d_gain: 4.0
+    d_gain: 2.1
     limit_sum: 6.0
     limit_p: 4.0
     limit_i: 4.0
     limit_d: 4.0
     limit_err_p: 0.4
-    need_d_control: false
+    need_d_control: true
