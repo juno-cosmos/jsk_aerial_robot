@@ -42,10 +42,10 @@ controller:
     limit_i: 4.0
     limit_d: 4.0
     limit_err_p: 0.4
-    need_d_control: false
+    need_d_control: true
 
   # full vectoring
-  use_fc_for_att_control: true
+  use_fc_for_att_control: false # If true, the flight controller will be used for attitude control. If false, the onboard controller will be used for attitude control. recommended when relative small robot.
   torque_allocation_matrix_inv_pub_interval: 0.05
   init_joint_roll: [0.0, 0.0, 0.0, 0.0] # phi_j (= male_roll + female_roll) of each module [rad], changed by "joint_roll_ctrl"
   # baselink (fc) rotation by "final_target_baselink_rpy" (rotateCog() in robot_interface.py)

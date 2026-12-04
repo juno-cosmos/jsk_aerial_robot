@@ -2,7 +2,7 @@ aerial_robot_control_name: aerial_robot_control/orochi_hx_controller
 # TODO: add the parameters for orochi_hx_controller
 
 controller:
-  use_fc_for_att_control: false
+  use_fc_for_att_control: false # If true, the flight controller will be used for attitude control. If false, the onboard controller will be used for attitude control. recommended when relative small robot.
 
   xy:
     p_gain: 2.3
