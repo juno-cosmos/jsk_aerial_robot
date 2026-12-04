@@ -80,7 +80,7 @@ servo_controller:
 
     # module 3
     controller7:
-      id: 9
+      id: 5
       name: male_roll3
       angle_sgn: -1
       torque_scale: 0.017415 # convert to N*m
