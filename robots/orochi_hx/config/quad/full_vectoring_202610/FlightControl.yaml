@@ -36,7 +36,7 @@ controller:
   yaw:
     p_gain: 8.0
     i_gain: 1.0
-    d_gain: 4.0
+    d_gain: 2.1
     limit_sum: 6.0
     limit_p: 4.0
     limit_i: 4.0
