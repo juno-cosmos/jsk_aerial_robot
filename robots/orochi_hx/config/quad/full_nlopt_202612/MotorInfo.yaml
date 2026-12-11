@@ -1,0 +1,48 @@
+motor_info:
+        min_pwm: 0.6 # 1200 [ms]
+        max_pwm: 0.9 # 1800 [ms]
+        min_thrust: 0.0 #  [N]
+        force_landing_thrust: 5.0 #[N]
+        m_f_rate: -0.0156
+        pwm_conversion_mode: 1 # Polynominal Mode
+        vel_ref_num: 5
+        ref1:
+              voltage: 25.2
+              max_thrust: 29.0692 # N
+              polynominal4: -0.64094707  # x10^4
+              polynominal3: 5.34322846  # x10^3
+              polynominal2: -16.13301981  # x10^2
+              polynominal1: 29.38409744  # x10^1
+              polynominal0: 54.40381388  # x10^0
+        ref2:
+              voltage: 24.2
+              max_thrust: 27.1564 # N
+              polynominal4: -0.87306841  # x10^4
+              polynominal3: 6.82744881  # x10^3
+              polynominal2: -19.14734426  # x10^2
+              polynominal1: 31.90316592  # x10^1
+              polynominal0: 54.43625590  # x10^0
+        ref3:
+              voltage: 23.2
+              max_thrust: 26.2888 # N
+              polynominal4: -1.25175560  # x10^4
+              polynominal3: 8.81372277  # x10^3
+              polynominal2: -22.51878613  # x10^2
+              polynominal1: 34.34371145  # x10^1
+              polynominal0: 54.50255494  # x10^0
+        ref4:
+              voltage: 22.2
+              max_thrust: 24.8553 # N
+              polynominal4: -1.68017713  # x10^4
+              polynominal3: 10.93553263  # x10^3
+              polynominal2: -26.01950990  # x10^2
+              polynominal1: 36.96352396  # x10^1
+              polynominal0: 54.50993062  # x10^0
+        ref5:
+              voltage: 21.2
+              max_thrust: 23.1797 # N
+              polynominal4: -2.06244746  # x10^4
+              polynominal3: 12.56527607  # x10^3
+              polynominal2: -28.34944258  # x10^2
+              polynominal1: 38.90425868  # x10^1
+              polynominal0: 54.58568115  # x10^0
