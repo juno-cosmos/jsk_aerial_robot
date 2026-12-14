@@ -24,6 +24,9 @@ namespace aerial_robot_control
   3. the gimbal angles and the target joint roll phi_j are distributed to the servos:
        gimbal_pitch{i} = th_g, female_roll{i} = phi_g, male_roll{i} = phi_j - phi_g
      (joint_yaw{i} = psi_j is commanded via "joints_ctrl" as usual)
+     if "gimbal_roll_feedback" is false, the gimbal roll is not used for the feedback (rollFixedAllocation):
+       phi_g is obtained from the allocation of the gravity compensation wrench, and the target wrench is allocated
+       to (lambda_i, th_g) with the measured phi_g fixed by the pseudo inverse of the 6x2N matrix (linear, no nlopt)
   4. the target roll and pitch of the baselink (fc) are received from "final_target_baselink_rpy" (e.g. rotateCog() in
      robot_interface.py), and the CoG desire orientation is gradually changed in the same way as DragonNavigator
 */
@@ -54,6 +57,7 @@ protected:
   boost::shared_ptr<OrochiHxFullVectoringRobotModel> robot_model_for_control_;
 
   bool use_fc_for_att_control_;
+  bool gimbal_roll_feedback_;  // false: the gimbal roll is only for the gravity compensation (see rollFixedAllocation)
   Eigen::VectorXd target_acc_cog_;
   Eigen::VectorXd target_vectoring_f_;
   std::vector<float> target_base_thrust_;
@@ -84,6 +88,9 @@ protected:
   void calcAccFromCog();
   void forceLandingProcess();
   virtual void fullVectoringAllocation();
+  void rollFixedAllocation(const Eigen::MatrixXd& full_q_mat_inv, const std::vector<Eigen::MatrixXd>& wrench_maps,
+                           const std::vector<Eigen::Matrix3d>& links_rotation_from_cog,
+                           const Eigen::VectorXd& target_wrench);
   void processGimbalAngles();
   void calcYawTerm();
   void baselinkRotationProcess();

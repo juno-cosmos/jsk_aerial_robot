@@ -46,6 +46,7 @@ controller:
 
   # full vectoring
   use_fc_for_att_control: false # If true, the flight controller will be used for attitude control. If false, the onboard controller will be used for attitude control. recommended when relative small robot.
+  gimbal_roll_feedback: true # If false, the gimbal roll is only for the gravity compensation, and the attitude feedback is done by the gimbal pitch and thrust.
   torque_allocation_matrix_inv_pub_interval: 0.05
   init_joint_roll: [0.0, 0.0, 0.0, 0.0] # phi_j (= male_roll + female_roll) of each module [rad], changed by "joint_roll_ctrl"
   # baselink (fc) rotation by "final_target_baselink_rpy" (rotateCog() in robot_interface.py)

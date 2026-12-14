@@ -58,6 +58,8 @@ void OrochiHxFullVectoringController::rosParamInit()
   getParam<double>(control_nh, "torque_allocation_matrix_inv_pub_interval", torque_allocation_matrix_inv_pub_interval_,
                    0.05);
   getParam<bool>(control_nh, "use_fc_for_att_control", use_fc_for_att_control_, true);
+  getParam<bool>(control_nh, "gimbal_roll_feedback", gimbal_roll_feedback_,
+                 true);  // false: the gimbal roll is only for the gravity compensation (no attitude feedback)
   getParam<double>(control_nh, "baselink_rot_change_thresh", baselink_rot_change_thresh_,
                    0.02);  // the max change of the baselink rotation in each update [rad]
   getParam<double>(control_nh, "baselink_rot_pub_interval", baselink_rot_pub_interval_,
@@ -212,22 +214,29 @@ void OrochiHxFullVectoringController::fullVectoringAllocation()
   const std::map<int, int> rotor_direction = robot_model_for_control_->getRotorDirection();
 
   Eigen::MatrixXd full_q_mat = Eigen::MatrixXd::Zero(6, 3 * motor_num_);
-  Eigen::MatrixXd wrench_map = Eigen::MatrixXd::Zero(6, 3);
-  wrench_map.block(0, 0, 3, 3) = Eigen::Matrix3d::Identity();
+  std::vector<Eigen::MatrixXd> wrench_maps(motor_num_, Eigen::MatrixXd::Zero(6, 3));
   for (int i = 0; i < motor_num_; i++)
   {
-    wrench_map.block(3, 0, 3, 3) = aerial_robot_model::skew(rotors_origin_from_cog.at(i)) +
-                                   m_f_rate * rotor_direction.at(i + 1) * Eigen::Matrix3d::Identity();
-    full_q_mat.middleCols(3 * i, 3) = wrench_map * links_rotation_from_cog.at(i);
+    wrench_maps.at(i).block(0, 0, 3, 3) = Eigen::Matrix3d::Identity();
+    wrench_maps.at(i).block(3, 0, 3, 3) = aerial_robot_model::skew(rotors_origin_from_cog.at(i)) +
+                                          m_f_rate * rotor_direction.at(i + 1) * Eigen::Matrix3d::Identity();
+    full_q_mat.middleCols(3 * i, 3) = wrench_maps.at(i) * links_rotation_from_cog.at(i);
   }
+  Eigen::MatrixXd full_q_mat_inv = aerial_robot_model::pseudoinverse(full_q_mat);
 
   /* 2. target wrench */
   Eigen::VectorXd target_wrench = Eigen::VectorXd::Zero(6);
   target_wrench.head(3) = robot_model_for_control_->getMass() * target_acc_cog_.head(3);
   target_wrench.tail(3) = robot_model_for_control_->getInertia<Eigen::Matrix3d>() * target_acc_cog_.tail(3);
 
+  if (!gimbal_roll_feedback_)
+  {
+    rollFixedAllocation(full_q_mat_inv, wrench_maps, links_rotation_from_cog, target_wrench);
+    return;
+  }
+
   /* 3. vectoring force */
-  target_vectoring_f_ = aerial_robot_model::pseudoinverse(full_q_mat) * target_wrench;
+  target_vectoring_f_ = full_q_mat_inv * target_wrench;
 
   /* 4. thrust and 2DoF gimbal angles: f_i = lambda_i * Rx(-phi_g) * Ry(th_g) * e_z */
   for (int i = 0; i < motor_num_; i++)
@@ -248,6 +257,53 @@ void OrochiHxFullVectoringController::fullVectoringAllocation()
     double gimbal_pitch = atan2(f_i.x(), f_i.y() * sin(gimbal_roll) + f_i.z() * cos(gimbal_roll));
     target_gimbal_roll_.at(i) = gimbal_roll;
     target_gimbal_pitch_.at(i) = gimbal_pitch;
+  }
+}
+
+void OrochiHxFullVectoringController::rollFixedAllocation(const Eigen::MatrixXd& full_q_mat_inv,
+                                                          const std::vector<Eigen::MatrixXd>& wrench_maps,
+                                                          const std::vector<Eigen::Matrix3d>& links_rotation_from_cog,
+                                                          const Eigen::VectorXd& target_wrench)
+{
+  /* 1. gimbal roll: only for the gravity compensation (no attitude feedback) */
+  Eigen::VectorXd gravity_wrench = Eigen::VectorXd::Zero(6);
+  gravity_wrench.head(3) = robot_model_for_control_->getMass() * robot_model_for_control_->getGravity3d();
+  Eigen::VectorXd f_ff = full_q_mat_inv * gravity_wrench;
+
+  /* 2. thrust and gimbal pitch with the measured gimbal roll fixed:
+        the thrust force of each rotor is in the x-z plane of body{i}, R_cog_body = R_cog_female * Rx(-phi^f),
+        thus wrench = A * [fx_1, fz_1, ..., fx_N, fz_N] is linear */
+  std::vector<double> current_gimbal_roll = robot_model_for_control_->getCurrentGimbalRollAngles();
+  std::vector<Eigen::Matrix3d> body_rot_from_female(motor_num_);
+  Eigen::MatrixXd a_mat = Eigen::MatrixXd::Zero(6, 2 * motor_num_);
+  for (int i = 0; i < motor_num_; i++)
+  {
+    body_rot_from_female.at(i) =
+        Eigen::AngleAxisd(-current_gimbal_roll.at(i), Eigen::Vector3d::UnitX()).toRotationMatrix();
+    Eigen::MatrixXd m = wrench_maps.at(i) * links_rotation_from_cog.at(i) * body_rot_from_female.at(i);
+    a_mat.col(2 * i) = m.col(0);
+    a_mat.col(2 * i + 1) = m.col(2);
+  }
+  Eigen::VectorXd f_xz = aerial_robot_model::pseudoinverse(a_mat) * target_wrench;
+
+  for (int i = 0; i < motor_num_; i++)
+  {
+    double fx = f_xz(2 * i), fz = f_xz(2 * i + 1);
+    target_base_thrust_.at(i) = std::clamp(std::hypot(fx, fz), robot_model_->getThrustLowerLimit(),
+                                           robot_model_->getThrustUpperLimit());
+    target_vectoring_f_.segment(3 * i, 3) = body_rot_from_female.at(i) * Eigen::Vector3d(fx, 0, fz);  // in female{i}
+
+    /* before takeoff (and during force landing), keep the gimbals neutral to avoid large motion on the ground */
+    if (!start_rp_integration_)
+    {
+      target_gimbal_roll_.at(i) = 0.0;
+      target_gimbal_pitch_.at(i) = 0.0;
+      continue;
+    }
+
+    Eigen::Vector3d f_ff_i = f_ff.segment(3 * i, 3);
+    target_gimbal_roll_.at(i) = atan2(f_ff_i.y(), f_ff_i.z());
+    target_gimbal_pitch_.at(i) = atan2(fx, fz);
   }
 }
 
