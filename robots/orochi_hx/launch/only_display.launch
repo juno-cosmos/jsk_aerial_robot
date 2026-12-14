@@ -4,15 +4,24 @@
   usage:
     roslaunch orochi_hx only_display.launch bag:=$(rospack find orochi_hx)/logs/xxx.bag
     (bag を指定しない場合は rviz のみ起動するので、別端末で clock オプション付きで rosbag play する)
-  /tf, /tf_static, joint_states は bag に記録されているので
-  robot_state_publisher / joint_state_publisher は起動しない。
+  実機の /tf, /tf_static, joint_states は bag に記録されているのでそのまま表示する (TF prefix: orochi_hx)。
+  加えて joints_ctrl / gimbals_ctrl から指令角度のモデルを作り、半透明の赤で重ねて表示する (TF prefix: orochi_hx_cmd, MarkerArray: /orochi_hx_cmd/robot_marker_publisher/markers)。
+  不要なら show_cmd:=false
 -->
 <launch>
   <arg name="type" default="quad" />
   <arg name="onboards_model" default="default_mode_202610" />
   <arg name="robot_id" default="" />
   <arg name="robot_ns" value="orochi_hx$(arg robot_id)" />
-  <arg name="rviz_config" default="$(find orochi_hx)/config/rviz_config" />
+  <arg name="rviz_config" default="$(find orochi_hx)/config/rviz_config_bag" />
+  <arg name="config_dir" default="$(find orochi_hx)/config/$(arg type)" />
+
+  <!-- 指令関節角度のロボットモデルも表示する (TF prefix: <robot_ns>_cmd, rviz では半透明) -->
+  <arg name="show_cmd" default="true" />
+  <!-- 一度も指令が来ていない関節 (e.g. joint_yaw) を実機の角度で表示するか (false なら 0) -->
+  <arg name="cmd_fallback_to_real" default="true" />
+  <!-- 指令モデルの色 [r, g, b, a] -->
+  <arg name="cmd_color" default="[1.0, 0.0, 0.0, 0.5]" />
 
   <arg name="bag" default="" />
   <arg name="rate" default="1.0" />
@@ -29,6 +38,33 @@
            command="$(find xacro)/xacro '$(find orochi_hx)/robots/$(arg type)/$(arg onboards_model)/robot.urdf.xacro' robot_name:=$(arg robot_ns)" />
 
     <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rviz_config)" respawn="true" />
+
+    <!-- 名前なしの *_ctrl msg を servo 名に対応付けるため -->
+    <rosparam file="$(arg config_dir)/$(arg onboards_model)/Servo.yaml" command="load" if="$(arg show_cmd)" />
+
+    <!-- joints_ctrl / gimbals_ctrl -> <robot_ns>_cmd/joint_states -->
+    <node name="cmd_joint_state_publisher" pkg="orochi_hx" type="cmd_joint_state_publisher.py" output="screen" if="$(arg show_cmd)">
+      <rosparam param="ctrl_topics">[joints_ctrl, gimbals_ctrl]</rosparam>
+      <param name="fallback_to_real" value="$(arg cmd_fallback_to_real)" />
+      <remap from="real_joint_states" to="joint_states" />
+      <remap from="~output" to="/$(arg robot_ns)_cmd/joint_states" />
+    </node>
+  </group>
+
+  <!-- 指令角度の TF (<robot_ns>_cmd/*)。root は実機の root に重ねる -->
+  <group ns="$(arg robot_ns)_cmd" if="$(arg show_cmd)">
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher">
+      <remap from="robot_description" to="/$(arg robot_ns)/robot_description" />
+      <param name="tf_prefix" value="$(arg robot_ns)_cmd" />
+    </node>
+    <node name="root_tf_publisher" pkg="tf2_ros" type="static_transform_publisher"
+          args="0 0 0 0 0 0 $(arg robot_ns)/root $(arg robot_ns)_cmd/root" />
+    <!-- RobotModel は色を変えられないので、単色の MarkerArray で表示する -->
+    <node name="robot_marker_publisher" pkg="orochi_hx" type="robot_marker_publisher.py" output="screen">
+      <param name="robot_description" value="/$(arg robot_ns)/robot_description" />
+      <param name="tf_prefix" value="$(arg robot_ns)_cmd" />
+      <rosparam param="color" subst_value="true">$(arg cmd_color)</rosparam>
+    </node>
   </group>
 
   <!-- rosbag play -->

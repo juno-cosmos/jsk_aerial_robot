@@ -37,6 +37,10 @@ servo_controller:
       pid: {p: 50.0, i: 0.01, d: 1.0, i_clamp_min: -1.5, i_clamp_max: 1.5}
       init_value: 0.0
       type: effort_controllers/JointPositionController
+      # real2sim: emulate the response of the real servo (identified from logs/1205/full_vectoring_07)
+      # dead time + first order lag applied to the command in servo_bridge. set 0 to disable.
+      delay: 0.04 # [s]
+      time_constant: 0.08 # [s] (gazebo position controller itself adds ~0.01 s)
 
     # module 1
     controller1:
