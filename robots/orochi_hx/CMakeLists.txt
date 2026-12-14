@@ -48,7 +48,8 @@ add_library(orochi_hx_controller
   src/control/orochi_hx_controller_common.cpp
   src/control/orochi_hx_flight_controller.cpp
   src/control/orochi_hx_wrench_allocation.cpp
-  src/control/orochi_hx_full_vectoring_controller.cpp)
+  src/control/orochi_hx_full_vectoring_controller.cpp
+  src/control/orochi_hx_full_nlopt_controller.cpp)
 target_link_libraries(orochi_hx_controller
   orochi_hx_robot_model
   ${catkin_LIBRARIES}

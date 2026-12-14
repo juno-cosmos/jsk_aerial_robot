@@ -1,5 +1,5 @@
-aerial_robot_control_name: aerial_robot_control/orochi_hx_full_vectoring_controller
-# full vectoring mode (see manual_for_full_vectoring.md)
+aerial_robot_control_name: aerial_robot_control/orochi_hx_full_nlopt_controller
+# full nlopt mode: gimbal roll for gravity compensation + gimbal pitch only feedback
 
 controller:
   xy:
@@ -51,3 +51,8 @@ controller:
   # baselink (fc) rotation by "final_target_baselink_rpy" (rotateCog() in robot_interface.py)
   baselink_rot_change_thresh: 0.02 # max change in each update [rad]
   baselink_rot_pub_interval: 0.1 # update interval [sec]
+
+  # full nlopt (orochi_hx_full_nlopt_controller)
+  pitch_alloc_wrench_weight: [1.0, 1.0, 1.0, 10.0, 10.0, 10.0] # diag(W) of || Q lambda - w ||^2_W (fx, fy, fz, tx, ty, tz)
+  pitch_alloc_thrust_weight: 0.0001   # eps of eps * || lambda ||^2
+  nlopt_maxeval: 200

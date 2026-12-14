@@ -38,7 +38,7 @@ public:
                   boost::shared_ptr<aerial_robot_estimation::StateEstimator> estimator,
                   boost::shared_ptr<aerial_robot_navigation::BaseNavigator> navigator, double ctrl_loop_rate) override;
 
-private:
+protected:
   ros::Publisher rpy_gain_pub_;                      // for spinal
   ros::Publisher flight_cmd_pub_;                    // for spinal
   ros::Publisher gimbal_control_pub_;                // for servo bridge
@@ -83,7 +83,7 @@ private:
 
   void calcAccFromCog();
   void forceLandingProcess();
-  void fullVectoringAllocation();
+  virtual void fullVectoringAllocation();
   void processGimbalAngles();
   void calcYawTerm();
   void baselinkRotationProcess();
