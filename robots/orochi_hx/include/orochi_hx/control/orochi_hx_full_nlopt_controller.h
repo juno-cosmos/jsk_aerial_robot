@@ -4,6 +4,7 @@
 
 #include <orochi_hx/control/orochi_hx_full_vectoring_controller.h>
 #include <nlopt.hpp>
+#include <std_msgs/Float32.h>
 #include <std_msgs/Int16.h>
 
 namespace aerial_robot_control
@@ -43,6 +44,7 @@ private:
   ros::Publisher planned_gimbal_roll_pub_;  // for debug
   ros::Publisher nlopt_result_pub_;         // for debug
   ros::Publisher nlopt_iterations_pub_;     // for debug
+  ros::Publisher nlopt_solve_time_pub_;     // for debug
   ros::Publisher wrench_error_pub_;         // for debug
 
   /* parameters */
@@ -57,6 +59,7 @@ private:
   std::vector<double> pitch_alloc_x_;  // [lambda_1..N, th_1..N], warm start
   int nlopt_result_;
   int nlopt_iterations_;
+  double nlopt_solve_time_;  // [ms]
   Eigen::VectorXd wrench_error_;
 
   /* data for nlopt callback (updated every control loop) */

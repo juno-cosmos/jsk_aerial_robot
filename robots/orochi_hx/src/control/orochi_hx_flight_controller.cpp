@@ -1,4 +1,5 @@
 #include <orochi_hx/control/orochi_hx_controller.h>
+#include <chrono>
 
 using namespace aerial_robot_model;
 using namespace aerial_robot_control;
@@ -133,6 +134,7 @@ void OrochiHxController::nonlinearWrenchAllocation()
 
   double max_val;
   nlopt::result result;
+  const auto solve_start = std::chrono::steady_clock::now();
   try
   {
     result = slsqp_solver.optimize(opt_x, max_val);
@@ -141,6 +143,7 @@ void OrochiHxController::nonlinearWrenchAllocation()
   catch (std::runtime_error error)
   {
   }
+  nlopt_solve_time_ = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - solve_start).count();
 
   if (result < 0)
     ROS_ERROR_STREAM("[nlopt] failed to solve. result is " << result);

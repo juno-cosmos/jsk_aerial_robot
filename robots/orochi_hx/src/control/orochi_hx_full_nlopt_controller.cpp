@@ -1,5 +1,6 @@
 #include <orochi_hx/control/orochi_hx_full_nlopt_controller.h>
 #include <angles/angles.h>
+#include <chrono>
 
 using namespace aerial_robot_model;
 using namespace aerial_robot_control;
@@ -17,6 +18,7 @@ OrochiHxFullNloptController::OrochiHxFullNloptController()
   , pitch_alloc_initialized_(false)
   , nlopt_result_(0)
   , nlopt_iterations_(0)
+  , nlopt_solve_time_(0.0)
 {
 }
 
@@ -41,6 +43,7 @@ void OrochiHxFullNloptController::initialize(ros::NodeHandle nh, ros::NodeHandle
   planned_gimbal_roll_pub_ = nh_.advertise<std_msgs::Float32MultiArray>("debug/planned_gimbal_roll", 1);
   nlopt_result_pub_ = nh_.advertise<std_msgs::Int16>("debug/nlopt_result", 1);
   nlopt_iterations_pub_ = nh_.advertise<std_msgs::Int16>("debug/nlopt_iterations", 1);
+  nlopt_solve_time_pub_ = nh_.advertise<std_msgs::Float32>("debug/nlopt_solve_time", 1);
   wrench_error_pub_ = nh_.advertise<std_msgs::Float32MultiArray>("debug/wrench_error", 1);
 }
 
@@ -254,6 +257,7 @@ bool OrochiHxFullNloptController::nonlinearPitchAllocation()
     x.at(i) = std::clamp(x.at(i), lb.at(i), ub.at(i));
 
   double min_cost;
+  const auto solve_start = std::chrono::steady_clock::now();
   try
   {
     nlopt_result_ = solver.optimize(x, min_cost);
@@ -261,8 +265,8 @@ bool OrochiHxFullNloptController::nonlinearPitchAllocation()
   catch (const std::exception& e)
   {
     nlopt_result_ = nlopt::FAILURE;
-    return false;
   }
+  nlopt_solve_time_ = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - solve_start).count();
 
   if (nlopt_result_ < nlopt::SUCCESS || nlopt_result_ >= nlopt::MAXEVAL_REACHED)
     return false;
@@ -306,6 +310,10 @@ void OrochiHxFullNloptController::sendCmd()
   iterations_msg.data = nlopt_iterations_;
   nlopt_result_pub_.publish(result_msg);
   nlopt_iterations_pub_.publish(iterations_msg);
+
+  std_msgs::Float32 solve_time_msg;
+  solve_time_msg.data = nlopt_solve_time_;
+  nlopt_solve_time_pub_.publish(solve_time_msg);
 }
 
 /* plugin registration */

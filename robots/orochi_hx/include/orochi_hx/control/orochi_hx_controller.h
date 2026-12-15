@@ -14,6 +14,7 @@
 #include <spinal/RollPitchYawTerms.h>
 #include <spinal/ServoTorqueCmd.h>
 #include <spinal/TorqueAllocationMatrixInv.h>
+#include <std_msgs/Float32.h>
 #include <std_msgs/Float32MultiArray.h>
 #include <std_msgs/Bool.h>
 #include <std_msgs/Int16.h>
@@ -93,6 +94,7 @@ private:
   ros::Publisher exerted_wrench_cog_pub_;            // for debug
   ros::Publisher nlopt_log_pub_;                     // for debug
   ros::Publisher nlopt_iterations_pub_;              // for debug
+  ros::Publisher nlopt_solve_time_pub_;              // for debug
   ros::Publisher nlopt_result_pub_;                  // for debug
   ros::Publisher rotor_origin_pub_;                  // for debug
   ros::Publisher rotor_normal_pub_;                  // for debug
@@ -106,6 +108,7 @@ private:
   bool first_run_;
   int nlopt_result_;
   int nlopt_iterations_ = 0;
+  double nlopt_solve_time_ = 0.0;  // [ms]
   std::vector<float> nlopt_log_;
   std::vector<double> rotor_tilt_;
   std::vector<float> lambda_all_;

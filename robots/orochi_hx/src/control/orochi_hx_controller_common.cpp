@@ -36,6 +36,7 @@ void OrochiHxController::initialize(ros::NodeHandle nh, ros::NodeHandle nhp,
   target_acc_cog_pub_ = nh_.advertise<std_msgs::Float32MultiArray>("debug/target_acc_cog", 1);
   nlopt_log_pub_ = nh.advertise<std_msgs::Float32MultiArray>("debug/nlopt_log", 1);
   nlopt_iterations_pub_ = nh.advertise<std_msgs::Int16>("debug/nlopt_iterations", 1);
+  nlopt_solve_time_pub_ = nh.advertise<std_msgs::Float32>("debug/nlopt_solve_time", 1);
   nlopt_result_pub_ = nh.advertise<std_msgs::Int16>("debug/nlopt_result", 1);
   rotor_origin_pub_ = nh.advertise<geometry_msgs::PoseArray>("debug/rotor_origin", 1);
   rotor_normal_pub_ = nh.advertise<geometry_msgs::PoseArray>("debug/rotor_normal", 1);
@@ -185,6 +186,10 @@ void OrochiHxController::sendCmd()
   std_msgs::Int16 nlopt_iterations_msg;
   nlopt_iterations_msg.data = nlopt_iterations_;
   nlopt_iterations_pub_.publish(nlopt_iterations_msg);
+
+  std_msgs::Float32 nlopt_solve_time_msg;
+  nlopt_solve_time_msg.data = nlopt_solve_time_;
+  nlopt_solve_time_pub_.publish(nlopt_solve_time_msg);
 
   std_msgs::Int16 nlopt_result_msg;
   nlopt_result_msg.data = nlopt_result_;
