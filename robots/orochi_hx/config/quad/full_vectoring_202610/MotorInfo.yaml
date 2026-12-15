@@ -6,11 +6,13 @@ motor_info:
         m_f_rate: -0.0156
         pwm_conversion_mode: 1 # Polynominal Mode
         vel_ref_num: 5
+
         # simulation only (real2sim, identified from logs/1205/full_vectoring_07):
         # the real loop delay (target ang acc -> actual ang acc) is ~50 ms longer than gazebo,
         # which is attributed to ESC/motor response and PC->spinal communication.
-        rotor_damping_rate: 0.0196 # = 0.001 / (0.05 + 0.001); 0.05: time constant; 0.001: dt
-        rotor_force_noise: 0.1 # [N]
+        # rotor_damping_rate: 0.0196 # = 0.001 / (0.05 + 0.001); 0.05: time constant; 0.001: dt
+        # rotor_force_noise: 0.1 # [N]
+
         ref1:
               voltage: 25.2
               max_thrust: 29.0692 # N
