@@ -1,7 +1,8 @@
 package:
   ["orochi_hx"]
 
-hydrus:
-  input: ["robots/quad/default_mode_202610/robot.urdf.xacro"]
-  filename: ["quad/default_mode_202610"]
+orochi_hx:
+  input: ["robots/quad/default_mode_202610/robot.urdf.xacro", "robots/quad/full_vectoring_202610/robot.urdf.xacro", "robots/quad/full_nlopt_202612/robot.urdf.xacro"]
+  filename: ["quad/default_mode_202610", "quad/full_vectoring_202610", "quad/full_nlopt_202612"]
+  meshdir: "urdf/mesh"
   meshdir: "urdf/mesh"

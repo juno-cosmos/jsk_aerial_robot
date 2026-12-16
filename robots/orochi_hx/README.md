@@ -21,3 +21,13 @@ Instead of `keyboard_command.py`, you can use `robot_interface.py`
 In another terminal, run
 
 `rosrun orochi_hx robot_interface.py`
+
+## How to generate MuJoCo model
+```bash
+# generate
+rosrun mujoco_ros_utils mujoco_model_generator.py $(rospack find orochi_hx)/config/mujoco_model.yaml
+sed -i -E 's/ actuatorfrcrange="[^"]*"//' mujoco/quad/*/robot.xml
+
+# bringup
+roslaunch orochi_hx bringup.launch real_machine:=false simulation:=True mujoco:=True headless:=False onboards_model:=full_vectoring_202610
+```
