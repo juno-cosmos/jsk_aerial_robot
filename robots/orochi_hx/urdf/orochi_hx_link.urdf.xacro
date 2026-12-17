@@ -193,11 +193,12 @@
     <link name="thrust${self}">
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
+        <!-- keep the inertia consistent with the mass: mujoco derives the body size for the fluid drag from inertia/mass -->
         <mass value="0.00001"/>
         <inertia
-          ixx="0.00001" ixy="0.0" ixz="0.0"
-          iyy="0.00001" iyz="0.0"
-          izz="0.00002"/>
+          ixx="1e-9" ixy="0.0" ixz="0.0"
+          iyy="1e-9" iyz="0.0"
+          izz="2e-9"/>
       </inertial>
       <visual>
         <geometry>
@@ -306,11 +307,12 @@
       <link name="root">
         <inertial>
           <origin xyz="0 0 0" rpy="0 0 0"/>
+          <!-- keep the inertia consistent with the mass: mujoco derives the body size for the fluid drag from inertia/mass -->
           <mass value="0.00001"/>
           <inertia
-              ixx="0.000001" ixy="0.0" ixz="0.0"
-              iyy="0.000001" iyz="0.0"
-              izz="0.000002"/>
+              ixx="1e-9" ixy="0.0" ixz="0.0"
+              iyy="1e-9" iyz="0.0"
+              izz="2e-9"/>
         </inertial>
       </link>
       <joint name="root_joint" type="fixed">

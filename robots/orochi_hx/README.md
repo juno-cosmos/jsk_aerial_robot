@@ -34,8 +34,7 @@ rosrun mujoco_ros_utils mujoco_model_generator.py $(rospack find orochi_hx)/conf
 
 # replace collision meshes by the collision defined in urdf
 rosrun orochi_hx mujoco_collision_generator.py $(rospack find orochi_hx)/config/mujoco_model.yaml
-
-# (optional) add --color to use colored obj converted from dae for visual. see Requirement for the version of blender
+## (optional) add --color to use colored obj converted from dae for visual. see Requirement for the version of blender
 # rosrun orochi_hx mujoco_collision_generator.py $(rospack find orochi_hx)/config/mujoco_model.yaml --color
 
 sed -i -E 's/ actuatorfrcrange="[^"]*"//' mujoco/quad/*/robot.xml
