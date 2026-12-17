@@ -26,6 +26,10 @@ In another terminal, run
 ```bash
 # generate
 rosrun mujoco_ros_utils mujoco_model_generator.py $(rospack find orochi_hx)/config/mujoco_model.yaml
+
+# replace collision meshes by the collision defined in urdf
+rosrun orochi_hx mujoco_collision_generator.py $(rospack find orochi_hx)/config/mujoco_model.yaml
+
 sed -i -E 's/ actuatorfrcrange="[^"]*"//' mujoco/quad/*/robot.xml
 
 # bringup
