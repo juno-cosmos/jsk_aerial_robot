@@ -1,1 +1,8 @@
 logs/*
+
+# mujoco: ルートの .gitignore (robots/**/mujoco) で無視されているので、
+# scene_cylinder.xml のみ追跡対象にする
+!mujoco/
+mujoco/**
+!mujoco/**/
+!mujoco/**/scene_*.xml

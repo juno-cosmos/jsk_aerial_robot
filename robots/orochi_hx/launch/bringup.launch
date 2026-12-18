@@ -20,6 +20,7 @@
   <arg name="robot_ns" value="orochi_hx$(arg robot_id)" />
   <arg name="config_dir" default="$(find orochi_hx)/config/$(arg type)" />
   <arg name="mujoco" default="False" />
+  <arg name="mujoco_model" default="$(find orochi_hx)/mujoco/$(arg type)/$(arg onboards_model)/robot.xml"/>
   <arg name="demo" default="False" />
 
   ###########  Parameters  ###########
@@ -113,7 +114,7 @@
   <include file="$(find aerial_robot_simulation)/launch/mujoco.launch" if="$(eval arg('simulation') and not arg('real_machine') and arg('mujoco'))" >
     <arg name="robot_ns" value="$(arg robot_ns)" />
     <arg name="headless" value="$(arg headless)"/>
-    <arg name="mujoco_model" value="$(find orochi_hx)/mujoco/$(arg type)/$(arg onboards_model)/robot.xml"/>
+    <arg name="mujoco_model" value="$(arg mujoco_model)"/>
   </include>
 
   ########## Simple Demo #########

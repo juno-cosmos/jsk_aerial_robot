@@ -1,0 +1,19 @@
+<mujoco model="orochi_hx_cylinder">
+  <include file="robot.xml"/>
+  <!-- 把持した円柱が滑りにくい接触計算の設定 -->
+  <option cone="elliptic" impratio="10" noslip_iterations="10"/>
+  <worldbody>
+    <body name="cylinder" pos="2.0 0 0.401">
+      <freejoint name="cylinder_joint"/>
+      <geom name="cylinder" type="cylinder" size="0.25 0.4" mass="2.36"
+            contype="1" conaffinity="1" priority="1" condim="4"
+            friction="0.8 0.005 0.0001" rgba="0.9 0.9 0.95 0.5"/>
+    </body>
+    <body name="box" pos="0.0 -2.0 0.051">
+      <freejoint name="box_joint"/>
+      <geom name="box" type="box" size="0.05 0.05 0.05" mass="2.36"
+            contype="1" conaffinity="1" priority="1" condim="4"
+            friction="0.8 0.005 0.0001" rgba="0.9 0.9 0.95 0.5"/>
+    </body>
+  </worldbody>
+</mujoco>
