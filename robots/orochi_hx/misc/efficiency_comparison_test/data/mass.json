@@ -1,0 +1,17 @@
+{
+  "dragon_bat": {
+    "total": 6.9845,
+    "battery": 1.784,
+    "thrust_links": 4
+  },
+  "dragon_no_bat": {
+    "total": 5.200500000000001,
+    "battery": 0,
+    "thrust_links": 4
+  },
+  "orochi_hx": {
+    "total": 5.547656501252492,
+    "battery": 0,
+    "thrust_links": 4
+  }
+}
