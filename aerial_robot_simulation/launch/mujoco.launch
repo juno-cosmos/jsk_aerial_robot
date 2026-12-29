@@ -9,6 +9,10 @@
   <arg name="hw_sim_type" value="mujoco_ros_control/AerialRobotHWSim" if="$(arg use_spinal)"/>
   <arg name="hw_sim_type" value="mujoco_ros_control/DefaultAerialRobotHWSim" unless="$(arg use_spinal)"/>
   <arg name="mujoco_threads" default="1"/>
+  <arg name="show_thrust" default="true"/> <!-- show thrust arrows in the viewer -->
+  <!-- arrows whose thrust is below min_force are not drawn, so a huge value hides all of them -->
+  <arg name="thrust_min_force" value="0.001" if="$(arg show_thrust)"/>
+  <arg name="thrust_min_force" value="1.0e+9" unless="$(arg show_thrust)"/>
 
   <group ns="$(arg robot_ns)">
     <include file="$(find mujoco_ros)/launch/launch_server.launch" >
@@ -31,7 +35,7 @@
             control_period: 0.001
         - type: mujoco_ros_sensors/MujocoRosSensorsPlugin
         - type: aerial_robot_simulation/ThrustVisualizerPlugin
-          min_force: 0.001
+          min_force: $(arg thrust_min_force)
           rgba: [0.0, 0.8, 1.0, 0.9]
     </rosparam>
 
