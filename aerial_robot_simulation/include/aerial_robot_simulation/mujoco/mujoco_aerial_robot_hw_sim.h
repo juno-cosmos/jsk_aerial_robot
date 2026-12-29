@@ -38,6 +38,9 @@ protected:
   double ground_truth_rot_drift_frequency_, ground_truth_vel_drift_frequency_, ground_truth_angular_drift_frequency_;
   double joint_state_pub_rate_ = 0.02;
 
+  /* links tracked by mocap in addition to the root link */
+  std::map<int, ros::Publisher> extra_mocap_pubs_;  // mujoco body id -> publisher
+
   ros::Time last_mocap_time_;
 };
 }  // namespace mujoco_ros_control

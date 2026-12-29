@@ -72,6 +72,20 @@ bool AerialRobotHWSim::InitSim(const mjModel* m_ptr, mjData* d_ptr, mujoco_ros::
   ground_truth_pub_ = model_nh.advertise<nav_msgs::Odometry>("ground_truth", 1);
   mocap_pub_ = model_nh.advertise<geometry_msgs::PoseStamped>("mocap/pose", 1);
 
+  /* extra mocap pubs */
+  std::map<std::string, std::string> extra_mocap_links;  // link name -> topic name
+  simulation_nh.getParam("extra_mocap_links", extra_mocap_links);
+  for (const auto& link : extra_mocap_links)
+  {
+    int link_id = mj_name2id(m_ptr_, mjOBJ_BODY, link.first.c_str());
+    if (link_id < 0)
+    {
+      ROS_WARN_STREAM("[mujoco] extra mocap link '" << link.first << "' is not found");
+      continue;
+    }
+    extra_mocap_pubs_[link_id] = model_nh.advertise<geometry_msgs::PoseStamped>(link.second, 1);
+  }
+
   return true;
 }
 
@@ -153,6 +167,27 @@ void AerialRobotHWSim::ReadSim(ros::Time time, ros::Duration period)
     pose_msg.pose.orientation.w = q_noise.w();
 
     mocap_pub_.publish(pose_msg);
+
+    /* extra mocap pubs */
+    for (auto& extra : extra_mocap_pubs_)
+    {
+      const mjtNum* link_pos = d_ptr_->xpos + 3 * extra.first;
+      const mjtNum* link_quat = d_ptr_->xquat + 4 * extra.first;  // w, x, y, z
+      tf::Quaternion q_link(link_quat[1], link_quat[2], link_quat[3], link_quat[0]);
+      tf::Quaternion q_link_delta;
+      q_link_delta.setRPY(gazebo::gaussianKernel(mocap_rot_noise_), gazebo::gaussianKernel(mocap_rot_noise_),
+                          gazebo::gaussianKernel(mocap_rot_noise_));
+
+      geometry_msgs::PoseStamped link_pose_msg;
+      link_pose_msg.header.stamp = time;
+      link_pose_msg.header.frame_id = "world";
+      link_pose_msg.pose.position.x = link_pos[0] + gazebo::gaussianKernel(mocap_pos_noise_);
+      link_pose_msg.pose.position.y = link_pos[1] + gazebo::gaussianKernel(mocap_pos_noise_);
+      link_pose_msg.pose.position.z = link_pos[2] + gazebo::gaussianKernel(mocap_pos_noise_);
+      tf::quaternionTFToMsg(q_link * q_link_delta, link_pose_msg.pose.orientation);
+      extra.second.publish(link_pose_msg);
+    }
+
     last_mocap_time_ = time;
   }
 
