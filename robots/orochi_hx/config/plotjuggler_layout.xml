@@ -1,190 +1,238 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <root>
- <tabbed_widget name="Main Window" parent="main_window">
-  <Tab containers="1" tab_name="pose/orientation">
+ <tabbed_widget parent="main_window" name="Main Window">
+  <Tab tab_name="pose/orientation" containers="1">
    <Container>
-    <DockSplitter orientation="-" count="7" sizes="0.142427;0.14343;0.142427;0.14343;0.142427;0.14343;0.142427">
+    <DockSplitter sizes="0.142427;0.14343;0.142427;0.14343;0.142427;0.14343;0.142427" orientation="-" count="7">
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="-0.456261" top="0.293892"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="-0.898599" bottom="-0.990980" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/mocap/pose/pose/position/x" color="#d62728"/>
+       <curve color="#d62728" name="/orochi_hx/mocap/pose/pose/position/x"/>
       </plot>
      </DockArea>
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="-0.322854" top="-0.116043"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="0.092709" bottom="0.003359" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/mocap/pose/pose/position/y" color="#1ac938"/>
+       <curve color="#1ac938" name="/orochi_hx/mocap/pose/pose/position/y"/>
       </plot>
      </DockArea>
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="0.109536" top="0.768186"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="0.658923" bottom="0.095857" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/mocap/pose/pose/position/z" color="#ff7f0e"/>
+       <curve color="#ff7f0e" name="/orochi_hx/mocap/pose/pose/position/z"/>
       </plot>
      </DockArea>
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="-0.082404" top="0.243626"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="0.003814" bottom="-0.004717" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/mocap/pose/pose/orientation/roll" color="#f14cc1"/>
+       <curve color="#f14cc1" name="/orochi_hx/mocap/pose/pose/orientation/roll"/>
       </plot>
      </DockArea>
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="-0.100846" top="0.242616"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="0.004335" bottom="-0.004233" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/mocap/pose/pose/orientation/pitch" color="#9467bd"/>
+       <curve color="#9467bd" name="/orochi_hx/mocap/pose/pose/orientation/pitch"/>
       </plot>
      </DockArea>
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="0.617878" top="0.965693"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="-0.765984" bottom="-0.924943" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/mocap/pose/pose/orientation/yaw" color="#17becf"/>
+       <curve color="#17becf" name="/orochi_hx/mocap/pose/pose/orientation/yaw"/>
       </plot>
      </DockArea>
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="2.925000" top="6.075000"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="6.150000" bottom="-0.150000" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/flight_state/data" color="#1f77b4"/>
+       <curve color="#1f77b4" name="/orochi_hx/flight_state/data"/>
       </plot>
      </DockArea>
     </DockSplitter>
    </Container>
   </Tab>
-  <Tab containers="1" tab_name="joint_st/ctrl">
+  <Tab tab_name="body_pose" containers="1">
    <Container>
-    <DockSplitter orientation="-" count="1" sizes="1">
-     <DockSplitter orientation="|" count="4" sizes="0.25;0.25;0.25;0.25">
-      <DockSplitter orientation="-" count="3" sizes="0.333666;0.332667;0.333666">
+    <DockSplitter sizes="1" orientation="-" count="1">
+     <DockSplitter sizes="0.25;0.25;0.25;0.25" orientation="|" count="4">
+      <DockSplitter sizes="0.166333;0.167335;0.166333;0.166333;0.167335;0.166333" orientation="-" count="6">
        <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="0.982265" top="1.604792"/>
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="-0.653896" bottom="-0.886906" right="125.788000"/>
          <limitY/>
-         <curve name="/orochi_hx/joint_states/joint_yaw1/position" color="#bcbd22"/>
-         <curve name="/orochi_hx/joints_ctrl/joint_yaw1/position" color="#17becf"/>
+         <curve color="#1f77b4" name="/orochi_hx/mocap/body1/pose/pose/position/x"/>
         </plot>
        </DockArea>
        <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="0.982725" top="1.585924"/>
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="-0.452784" bottom="-0.629968" right="125.788000"/>
          <limitY/>
-         <curve name="/orochi_hx/joint_states/joint_yaw2/position" color="#1f77b4"/>
-         <curve name="/orochi_hx/joints_ctrl/joint_yaw2/position" color="#bcbd22"/>
+         <curve color="#1ac938" name="/orochi_hx/mocap/body1/pose/pose/position/y"/>
         </plot>
        </DockArea>
        <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="0.982764" top="1.584323"/>
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.630347" bottom="0.068489" right="125.788000"/>
          <limitY/>
-         <curve name="/orochi_hx/joint_states/joint_yaw3/position" color="#d62728"/>
-         <curve name="/orochi_hx/joints_ctrl/joint_yaw3/position" color="#1f77b4"/>
-        </plot>
-       </DockArea>
-      </DockSplitter>
-      <DockSplitter orientation="-" count="4" sizes="0.25;0.25;0.25;0.25">
-       <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="-0.304692" top="0.207118"/>
-         <limitY/>
-         <curve name="/orochi_hx/joint_states/female_roll1/position" color="#bcbd22"/>
-         <curve name="/orochi_hx/gimbals_ctrl/female_roll1/position" color="#1ac938"/>
+         <curve color="#d62728" name="/orochi_hx/mocap/body1/pose/pose/position/z"/>
         </plot>
        </DockArea>
        <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="-0.184008" top="0.242220"/>
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.004724" bottom="-0.016991" right="125.788000"/>
          <limitY/>
-         <curve name="/orochi_hx/joint_states/female_roll2/position" color="#1f77b4"/>
-         <curve name="/orochi_hx/gimbals_ctrl/female_roll2/position" color="#ff7f0e"/>
+         <curve color="#ff7f0e" name="/orochi_hx/mocap/body1/pose/pose/orientation/roll"/>
         </plot>
        </DockArea>
        <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="-0.238862" top="0.255134"/>
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.003657" bottom="-0.010297" right="125.788000"/>
          <limitY/>
-         <curve name="/orochi_hx/joint_states/female_roll3/position" color="#d62728"/>
-         <curve name="/orochi_hx/gimbals_ctrl/female_roll3/position" color="#f14cc1"/>
+         <curve color="#f14cc1" name="/orochi_hx/mocap/body1/pose/pose/orientation/pitch"/>
         </plot>
        </DockArea>
        <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="-0.232439" top="0.162384"/>
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="-1.791799" bottom="-2.430642" right="125.788000"/>
          <limitY/>
-         <curve name="/orochi_hx/joint_states/female_roll4/position" color="#1ac938"/>
-         <curve name="/orochi_hx/gimbals_ctrl/female_roll4/position" color="#9467bd"/>
+         <curve color="#9467bd" name="/orochi_hx/mocap/body1/pose/pose/orientation/yaw"/>
         </plot>
        </DockArea>
       </DockSplitter>
-      <DockSplitter orientation="-" count="4" sizes="0.25;0.25;0.25;0.25">
+      <DockSplitter sizes="0.166333;0.167335;0.166333;0.166333;0.167335;0.166333" orientation="-" count="6">
        <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="-0.207118" top="0.304692"/>
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="-0.751393" bottom="-0.844028" right="125.788000"/>
          <limitY/>
-         <curve name="/orochi_hx/joint_states/male_roll1/position" color="#1ac938"/>
-         <curve name="/orochi_hx/gimbals_ctrl/male_roll1/position" color="#1ac938"/>
+         <curve color="#17becf" name="/orochi_hx/mocap/body2/pose/pose/position/x"/>
         </plot>
        </DockArea>
        <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="-0.246488" top="0.184112"/>
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="-0.079713" bottom="-0.170806" right="125.788000"/>
          <limitY/>
-         <curve name="/orochi_hx/joint_states/male_roll2/position" color="#ff7f0e"/>
-         <curve name="/orochi_hx/gimbals_ctrl/male_roll2/position" color="#ff7f0e"/>
+         <curve color="#bcbd22" name="/orochi_hx/mocap/body2/pose/pose/position/y"/>
         </plot>
        </DockArea>
        <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="-0.255134" top="0.238862"/>
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.628484" bottom="0.067935" right="125.788000"/>
          <limitY/>
-         <curve name="/orochi_hx/joint_states/male_roll3/position" color="#f14cc1"/>
-         <curve name="/orochi_hx/gimbals_ctrl/male_roll3/position" color="#f14cc1"/>
+         <curve color="#1f77b4" name="/orochi_hx/mocap/body2/pose/pose/position/z"/>
         </plot>
        </DockArea>
        <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="-0.162384" top="0.232439"/>
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.005371" bottom="-0.008880" right="125.788000"/>
          <limitY/>
-         <curve name="/orochi_hx/joint_states/male_roll4/position" color="#9467bd"/>
-         <curve name="/orochi_hx/gimbals_ctrl/male_roll4/position" color="#9467bd"/>
+         <curve color="#d62728" name="/orochi_hx/mocap/body2/pose/pose/orientation/roll"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.003790" bottom="-0.004548" right="125.788000"/>
+         <limitY/>
+         <curve color="#1ac938" name="/orochi_hx/mocap/body2/pose/pose/orientation/pitch"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="-0.765967" bottom="-0.924940" right="125.788000"/>
+         <limitY/>
+         <curve color="#ff7f0e" name="/orochi_hx/mocap/body2/pose/pose/orientation/yaw"/>
         </plot>
        </DockArea>
       </DockSplitter>
-      <DockSplitter orientation="-" count="4" sizes="0.25;0.25;0.25;0.25">
+      <DockSplitter sizes="0.166333;0.167335;0.166333;0.166333;0.167335;0.166333" orientation="-" count="6">
        <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="-0.337298" top="0.167710"/>
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="-1.186028" bottom="-1.261256" right="125.788000"/>
          <limitY/>
-         <curve name="/orochi_hx/joint_states/gimbal_pitch1/position" color="#ff7f0e"/>
-         <curve name="/orochi_hx/gimbals_ctrl/gimbal_pitch1/position" color="#17becf"/>
+         <curve color="#f14cc1" name="/orochi_hx/mocap/body3/pose/pose/position/x"/>
         </plot>
        </DockArea>
        <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="-0.262781" top="0.222726"/>
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.071295" bottom="-0.059585" right="125.788000"/>
          <limitY/>
-         <curve name="/orochi_hx/joint_states/gimbal_pitch2/position" color="#f14cc1"/>
-         <curve name="/orochi_hx/gimbals_ctrl/gimbal_pitch2/position" color="#bcbd22"/>
+         <curve color="#9467bd" name="/orochi_hx/mocap/body3/pose/pose/position/y"/>
         </plot>
        </DockArea>
        <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="-0.158140" top="0.240667"/>
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.629708" bottom="0.068068" right="125.788000"/>
          <limitY/>
-         <curve name="/orochi_hx/joint_states/gimbal_pitch3/position" color="#9467bd"/>
-         <curve name="/orochi_hx/gimbals_ctrl/gimbal_pitch3/position" color="#1f77b4"/>
+         <curve color="#17becf" name="/orochi_hx/mocap/body3/pose/pose/position/z"/>
         </plot>
        </DockArea>
        <DockArea name="...">
-        <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-         <range left="0.003289" right="121.768787" bottom="-0.263109" top="0.285438"/>
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.005982" bottom="-0.003908" right="125.788000"/>
          <limitY/>
-         <curve name="/orochi_hx/joint_states/gimbal_pitch4/position" color="#17becf"/>
-         <curve name="/orochi_hx/gimbals_ctrl/gimbal_pitch4/position" color="#d62728"/>
+         <curve color="#bcbd22" name="/orochi_hx/mocap/body3/pose/pose/orientation/roll"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.005617" bottom="-0.003936" right="125.788000"/>
+         <limitY/>
+         <curve color="#1f77b4" name="/orochi_hx/mocap/body3/pose/pose/orientation/pitch"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.762795" bottom="0.063513" right="125.788000"/>
+         <limitY/>
+         <curve color="#d62728" name="/orochi_hx/mocap/body3/pose/pose/orientation/yaw"/>
+        </plot>
+       </DockArea>
+      </DockSplitter>
+      <DockSplitter sizes="0.166333;0.167335;0.166333;0.166333;0.167335;0.166333" orientation="-" count="6">
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="-1.232060" bottom="-1.649956" right="125.788000"/>
+         <limitY/>
+         <curve color="#1ac938" name="/orochi_hx/mocap/body4/pose/pose/position/x"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="-0.172579" bottom="-0.437338" right="125.788000"/>
+         <limitY/>
+         <curve color="#ff7f0e" name="/orochi_hx/mocap/body4/pose/pose/position/y"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.627672" bottom="0.066435" right="125.788000"/>
+         <limitY/>
+         <curve color="#f14cc1" name="/orochi_hx/mocap/body4/pose/pose/position/z"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.004336" bottom="-0.012958" right="125.788000"/>
+         <limitY/>
+         <curve color="#9467bd" name="/orochi_hx/mocap/body4/pose/pose/orientation/roll"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.003821" bottom="-0.008461" right="125.788000"/>
+         <limitY/>
+         <curve color="#17becf" name="/orochi_hx/mocap/body4/pose/pose/orientation/pitch"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="2.342935" bottom="1.045103" right="125.788000"/>
+         <limitY/>
+         <curve color="#bcbd22" name="/orochi_hx/mocap/body4/pose/pose/orientation/yaw"/>
         </plot>
        </DockArea>
       </DockSplitter>
@@ -192,80 +240,216 @@
     </DockSplitter>
    </Container>
   </Tab>
-  <Tab containers="1" tab_name="four_axes">
+  <Tab tab_name="joint_st/ctrl" containers="1">
    <Container>
-    <DockSplitter orientation="-" count="2" sizes="0.5;0.5">
+    <DockSplitter sizes="1" orientation="-" count="1">
+     <DockSplitter sizes="0.25;0.25;0.25;0.25" orientation="|" count="4">
+      <DockSplitter sizes="0.333666;0.332667;0.333666" orientation="-" count="3">
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="1.584961" bottom="0.970890" right="125.788000"/>
+         <limitY/>
+         <curve color="#bcbd22" name="/orochi_hx/joint_states/joint_yaw1/position"/>
+         <curve color="#17becf" name="/orochi_hx/joints_ctrl/joint_yaw1/position"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="1.585978" bottom="0.959294" right="125.788000"/>
+         <limitY/>
+         <curve color="#1f77b4" name="/orochi_hx/joint_states/joint_yaw2/position"/>
+         <curve color="#bcbd22" name="/orochi_hx/joints_ctrl/joint_yaw2/position"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="1.585095" bottom="0.967755" right="125.788000"/>
+         <limitY/>
+         <curve color="#d62728" name="/orochi_hx/joint_states/joint_yaw3/position"/>
+         <curve color="#1f77b4" name="/orochi_hx/joints_ctrl/joint_yaw3/position"/>
+        </plot>
+       </DockArea>
+      </DockSplitter>
+      <DockSplitter sizes="0.25;0.25;0.25;0.25" orientation="-" count="4">
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.011714" bottom="-0.000892" right="125.788000"/>
+         <limitY/>
+         <curve color="#bcbd22" name="/orochi_hx/joint_states/female_roll1/position"/>
+         <curve color="#1ac938" name="/orochi_hx/gimbals_ctrl/female_roll1/position"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.004403" bottom="-0.005055" right="125.788000"/>
+         <limitY/>
+         <curve color="#1f77b4" name="/orochi_hx/joint_states/female_roll2/position"/>
+         <curve color="#ff7f0e" name="/orochi_hx/gimbals_ctrl/female_roll2/position"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.003557" bottom="-0.003485" right="125.788000"/>
+         <limitY/>
+         <curve color="#d62728" name="/orochi_hx/joint_states/female_roll3/position"/>
+         <curve color="#f14cc1" name="/orochi_hx/gimbals_ctrl/female_roll3/position"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.021046" bottom="-0.000636" right="125.788000"/>
+         <limitY/>
+         <curve color="#1ac938" name="/orochi_hx/joint_states/female_roll4/position"/>
+         <curve color="#9467bd" name="/orochi_hx/gimbals_ctrl/female_roll4/position"/>
+        </plot>
+       </DockArea>
+      </DockSplitter>
+      <DockSplitter sizes="0.25;0.25;0.25;0.25" orientation="-" count="4">
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.000288" bottom="-0.011702" right="125.788000"/>
+         <limitY/>
+         <curve color="#1ac938" name="/orochi_hx/joint_states/male_roll1/position"/>
+         <curve color="#1ac938" name="/orochi_hx/gimbals_ctrl/male_roll1/position"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.007835" bottom="-0.001838" right="125.788000"/>
+         <limitY/>
+         <curve color="#ff7f0e" name="/orochi_hx/joint_states/male_roll2/position"/>
+         <curve color="#ff7f0e" name="/orochi_hx/gimbals_ctrl/male_roll2/position"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.003417" bottom="-0.000789" right="125.788000"/>
+         <limitY/>
+         <curve color="#f14cc1" name="/orochi_hx/joint_states/male_roll3/position"/>
+         <curve color="#f14cc1" name="/orochi_hx/gimbals_ctrl/male_roll3/position"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.000501" bottom="-0.020558" right="125.788000"/>
+         <limitY/>
+         <curve color="#9467bd" name="/orochi_hx/joint_states/male_roll4/position"/>
+         <curve color="#9467bd" name="/orochi_hx/gimbals_ctrl/male_roll4/position"/>
+        </plot>
+       </DockArea>
+      </DockSplitter>
+      <DockSplitter sizes="0.25;0.25;0.25;0.25" orientation="-" count="4">
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.121958" bottom="-0.099664" right="125.788000"/>
+         <limitY/>
+         <curve color="#ff7f0e" name="/orochi_hx/joint_states/gimbal_pitch1/position"/>
+         <curve color="#17becf" name="/orochi_hx/gimbals_ctrl/gimbal_pitch1/position"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.131532" bottom="-0.069668" right="125.788000"/>
+         <limitY/>
+         <curve color="#f14cc1" name="/orochi_hx/joint_states/gimbal_pitch2/position"/>
+         <curve color="#bcbd22" name="/orochi_hx/gimbals_ctrl/gimbal_pitch2/position"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.086341" bottom="-0.060527" right="125.788000"/>
+         <limitY/>
+         <curve color="#9467bd" name="/orochi_hx/joint_states/gimbal_pitch3/position"/>
+         <curve color="#1f77b4" name="/orochi_hx/gimbals_ctrl/gimbal_pitch3/position"/>
+        </plot>
+       </DockArea>
+       <DockArea name="...">
+        <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+         <range left="0.015000" top="0.125156" bottom="-0.242479" right="125.788000"/>
+         <limitY/>
+         <curve color="#17becf" name="/orochi_hx/joint_states/gimbal_pitch4/position"/>
+         <curve color="#d62728" name="/orochi_hx/gimbals_ctrl/gimbal_pitch4/position"/>
+        </plot>
+       </DockArea>
+      </DockSplitter>
+     </DockSplitter>
+    </DockSplitter>
+   </Container>
+  </Tab>
+  <Tab tab_name="four_axes" containers="1">
+   <Container>
+    <DockSplitter sizes="0.5;0.5" orientation="-" count="2">
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="2.686778" top="19.032436"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="15.758390" bottom="1.988112" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/four_axes/command/base_thrust[0]" color="#17becf"/>
-       <curve name="/orochi_hx/four_axes/command/base_thrust[1]" color="#bcbd22"/>
-       <curve name="/orochi_hx/four_axes/command/base_thrust[2]" color="#1f77b4"/>
-       <curve name="/orochi_hx/four_axes/command/base_thrust[3]" color="#d62728"/>
+       <curve color="#17becf" name="/orochi_hx/four_axes/command/base_thrust[0]"/>
+       <curve color="#bcbd22" name="/orochi_hx/four_axes/command/base_thrust[1]"/>
+       <curve color="#1f77b4" name="/orochi_hx/four_axes/command/base_thrust[2]"/>
+       <curve color="#d62728" name="/orochi_hx/four_axes/command/base_thrust[3]"/>
       </plot>
      </DockArea>
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="-0.100000" top="0.100000"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="0.100000" bottom="-0.100000" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/four_axes/command/angles[0]" color="#1ac938"/>
-       <curve name="/orochi_hx/four_axes/command/angles[1]" color="#ff7f0e"/>
-       <curve name="/orochi_hx/four_axes/command/angles[2]" color="#f14cc1"/>
+       <curve color="#1ac938" name="/orochi_hx/four_axes/command/angles[0]"/>
+       <curve color="#ff7f0e" name="/orochi_hx/four_axes/command/angles[1]"/>
+       <curve color="#f14cc1" name="/orochi_hx/four_axes/command/angles[2]"/>
       </plot>
      </DockArea>
     </DockSplitter>
    </Container>
   </Tab>
-  <Tab containers="1" tab_name="debug/pose/pid">
+  <Tab tab_name="debug/pose/pid" containers="1">
    <Container>
-    <DockSplitter orientation="-" count="6" sizes="0.165331;0.169339;0.165331;0.168337;0.166333;0.165331">
+    <DockSplitter sizes="0.165331;0.169339;0.165331;0.168337;0.166333;0.165331" orientation="-" count="6">
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="-5.681305" top="3.520722"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="1.336950" bottom="-0.547357" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/debug/pose/pid/roll/total[0]" color="#17becf"/>
+       <curve color="#17becf" name="/orochi_hx/debug/pose/pid/roll/total[0]"/>
       </plot>
      </DockArea>
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="-6.229910" top="6.922878"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="0.512191" bottom="-0.364413" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/debug/pose/pid/pitch/total[0]" color="#9467bd"/>
+       <curve color="#9467bd" name="/orochi_hx/debug/pose/pid/pitch/total[0]"/>
       </plot>
      </DockArea>
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="-1.561300" top="2.328072"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="1.004211" bottom="-0.783206" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/debug/pose/pid/yaw/total[0]" color="#bcbd22"/>
+       <curve color="#bcbd22" name="/orochi_hx/debug/pose/pid/yaw/total[0]"/>
       </plot>
      </DockArea>
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="-0.847929" top="1.344937"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="0.319449" bottom="-0.503959" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/debug/pose/pid/x/total[0]" color="#1f77b4"/>
+       <curve color="#1f77b4" name="/orochi_hx/debug/pose/pid/x/total[0]"/>
       </plot>
      </DockArea>
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="-0.987188" top="1.300789"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="0.253233" bottom="-0.578648" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/debug/pose/pid/y/total[0]" color="#d62728"/>
+       <curve color="#d62728" name="/orochi_hx/debug/pose/pid/y/total[0]"/>
       </plot>
      </DockArea>
      <DockArea name="...">
-      <plot flip_x="false" mode="TimeSeries" flip_y="false" style="Lines">
-       <range left="0.003289" right="121.768787" bottom="2.398739" top="11.255732"/>
+      <plot style="Lines" mode="TimeSeries" flip_y="false" flip_x="false">
+       <range left="0.015000" top="10.311413" bottom="1.639270" right="125.788000"/>
        <limitY/>
-       <curve name="/orochi_hx/debug/pose/pid/z/total[0]" color="#1ac938"/>
+       <curve color="#1ac938" name="/orochi_hx/debug/pose/pid/z/total[0]"/>
       </plot>
      </DockArea>
     </DockSplitter>
    </Container>
   </Tab>
-  <currentTabIndex index="3"/>
+  <currentTabIndex index="1"/>
  </tabbed_widget>
  <use_relative_time_offset enabled="1"/>
  <!-- - - - - - - - - - - - - - - -->

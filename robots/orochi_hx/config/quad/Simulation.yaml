@@ -26,3 +26,10 @@ simulation:
   ground_truth_vel_drift_frequency: 0
   ground_truth_rot_drift_frequency: 0
   ground_truth_angular_drift_frequency: 0
+
+  # links tracked by mocap in addition to the root link (fc)
+  extra_mocap_links: # link name: topic name
+    body1: mocap/body1/pose
+    body2: mocap/body2/pose
+    body3: mocap/body3/pose
+    body4: mocap/body4/pose
