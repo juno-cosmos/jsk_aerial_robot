@@ -1,0 +1,53 @@
+<!-- original file: aerial_robot_base/launch/external_module/mocap.launch -->
+<!-- you need to change PATH in each mode "sensors.launch.xml"-->
+<launch>
+
+  <arg name="robot_id" default="1"/>
+  <!-- add for experiments -->
+  <arg name="body_1_id" default="11"/>
+  <arg name="body_2_id" default="12"/>
+  <arg name="body_3_id" default="13"/>
+  <arg name="body_4_id" default="14"/>
+
+  <node pkg="mocap_optitrack"
+    type="mocap_node"
+    name="mocap_node"
+    respawn="false"
+    launch-prefix="">
+    <rosparam subst_value="true">
+      rigid_bodies:
+         '$(arg robot_id)':
+               pose: mocap/pose
+               pose2d: mocap/ground_pose
+               child_frame_id: baselink
+               parent_frame_id: world
+         '$(arg body_1_id)':
+               pose: mocap/body1/pose
+               child_frame_id: mocap_body1
+               parent_frame_id: world
+         '$(arg body_2_id)':
+               pose: mocap/body2/pose
+               child_frame_id: mocap_body2
+               parent_frame_id: world
+         '$(arg body_3_id)':
+               pose: mocap/body3/pose
+               child_frame_id: mocap_body3
+               parent_frame_id: world
+         '$(arg body_4_id)':
+               pose: mocap/body4/pose
+               child_frame_id: mocap_body4
+               parent_frame_id: world
+      optitrack_config:
+         enable_optitrack: true
+         multicast_address: 239.255.42.99
+         command_port: 1510
+         data_port: 1511
+    </rosparam>
+    <remap from="~mocap/pose" to="mocap/pose" />
+    <remap from="~mocap/body1/pose" to="mocap/body1/pose" />
+    <remap from="~mocap/body2/pose" to="mocap/body2/pose" />
+    <remap from="~mocap/body3/pose" to="mocap/body3/pose" />
+    <remap from="~mocap/body4/pose" to="mocap/body4/pose" />
+  </node>
+
+</launch>

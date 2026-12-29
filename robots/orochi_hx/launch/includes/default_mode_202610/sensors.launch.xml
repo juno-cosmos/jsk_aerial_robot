@@ -17,7 +17,8 @@
         </include>
 
         <!-- mocap -->
-        <include file="$(find aerial_robot_base)/launch/external_module/mocap.launch" />
+        <!-- <include file="$(find aerial_robot_base)/launch/external_module/mocap.launch" /> -->
+        <include file="$(find orochi_hx)/launch/includes/mocap.launch" />
 
         <!-- leddar one -->
         <include file="$(find leddar_one)/launch/leddar_one.launch" >
