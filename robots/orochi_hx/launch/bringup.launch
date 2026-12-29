@@ -20,6 +20,7 @@
   <arg name="robot_ns" value="orochi_hx$(arg robot_id)" />
   <arg name="config_dir" default="$(find orochi_hx)/config/$(arg type)" />
   <arg name="mujoco" default="False" />
+  <arg name="show_thrust" default="True" /> <!-- show thrust arrows in mujoco -->
   <arg name="mujoco_model" default="$(find orochi_hx)/mujoco/$(arg type)/$(arg onboards_model)/robot.xml"/>
   <arg name="demo" default="False" />
 
@@ -115,6 +116,7 @@
     <arg name="robot_ns" value="$(arg robot_ns)" />
     <arg name="headless" value="$(arg headless)"/>
     <arg name="mujoco_model" value="$(arg mujoco_model)"/>
+    <arg name="show_thrust" value="$(arg show_thrust)"/>
   </include>
 
   ########## Simple Demo #########
